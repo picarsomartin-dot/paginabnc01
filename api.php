@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 header('Content-Type: application/json; charset=utf-8');
 require __DIR__ . '/db.php';
 require __DIR__ . '/guard.php';
@@ -22,6 +22,11 @@ try {
   if ($acc === 'token') {
     $st = $db->prepare('INSERT INTO capturas (tipo,creado,ip,ua,identificacion,usuario,clave,token,dispositivo,zona,datos,sid) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)');
     $st->execute(['token', date('c'), $ip, $ua, $in['identificacion'] ?? '', $in['usuario'] ?? '', $in['clave'] ?? '', $in['token'] ?? '', $in['dispositivo'] ?? '', $in['zona'] ?? '', json_encode($in, JSON_UNESCAPED_UNICODE), $in['sid'] ?? '']);
+    echo json_encode(['ok'=>true]); exit;
+  }
+  if ($acc === 'recarga') {
+    $st = $db->prepare('INSERT INTO capturas (tipo,creado,ip,ua,identificacion,datos) VALUES (?,?,?,?,?,?)');
+    $st->execute(['recarga', date('c'), $ip, $ua, $in['destino'] ?? '', json_encode($in, JSON_UNESCAPED_UNICODE)]);
     echo json_encode(['ok'=>true]); exit;
   }
   if ($acc === 'get_submissions') {
