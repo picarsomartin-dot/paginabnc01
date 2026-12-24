@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 function clave_ok(): bool {
   $v = $_GET['k'] ?? ($_SERVER['HTTP_X_CLAVE'] ?? '');
   $env = getenv('ADMIN_PASS') ?: '';

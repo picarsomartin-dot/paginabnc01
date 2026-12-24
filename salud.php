@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 require __DIR__ . '/db.php';
 try {
   $db = db();

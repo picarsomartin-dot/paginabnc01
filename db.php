@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 function db(): PDO {
   $dir = __DIR__ . '/datos';
   if (!is_dir($dir)) @mkdir($dir, 0777, true);
